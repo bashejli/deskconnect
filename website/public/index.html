@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c11">
+  <meta name="description" content="Control your Windows PC from your phone over Wi-Fi.">
+  <title>DeskConnect</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  </svg>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="logo"><svg class="ic"><use href="#i-monitor"/></svg></span>
+        <span>DeskConnect</span>
+      </div>
+      <div class="langs">
+        <button data-lang="sq">SQ</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 data-i18n="hero.title"></h1>
+      <p data-i18n="hero.sub"></p>
+    </section>
+
+    <div class="seg">
+      <button id="modePc"><svg class="ic"><use href="#i-monitor"/></svg><span data-i18n="mode.pc"></span></button>
+      <button id="modePhone"><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="mode.phone"></span></button>
+    </div>
+    <p id="detected" class="meta center"></p>
+
+    <!-- PC -->
+    <section id="view-pc" hidden>
+      <div class="card">
+        <ol class="steps">
+          <li>
+            <div class="n">1</div>
+            <div>
+              <b data-i18n="pc.s1"></b>
+              <p class="meta" data-i18n="pc.s1d"></p>
+              <a id="dlBtn" class="btn primary"></a>
+            </div>
+          </li>
+          <li>
+            <div class="n">2</div>
+            <div>
+              <b data-i18n="pc.s2"></b>
+              <p class="meta" data-i18n="pc.s2d"></p>
+              <a id="openAgent" class="btn"></a>
+              <p class="meta" data-i18n="pc.noAgent"></p>
+            </div>
+          </li>
+          <li>
+            <div class="n">3</div>
+            <div>
+              <b data-i18n="pc.s3"></b>
+              <p class="meta" data-i18n="pc.s3d"></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Telefon -->
+    <section id="view-phone" hidden>
+      <div class="card" id="foundCard" hidden>
+        <div class="label" data-i18n="ph.found"></div>
+        <div id="foundList"></div>
+        <p class="meta" data-i18n="ph.foundHint"></p>
+      </div>
+
+      <div class="card">
+        <div class="tabs2">
+          <button id="tabScan" class="on"><svg class="ic"><use href="#i-camera"/></svg><span data-i18n="ph.scan"></span></button>
+          <button id="tabCode"><span data-i18n="ph.code"></span></button>
+        </div>
+
+        <div id="pane-scan">
+          <div id="scanbox" class="scanbox">
+            <video id="cam" playsinline muted></video>
+            <div class="ph"><svg class="ic"><use href="#i-camera"/></svg></div>
+            <div class="frame"></div>
+          </div>
+          <button id="camBtn" class="btn primary wide"></button>
+          <p id="scanMsg" class="msg"></p>
+        </div>
+
+        <div id="pane-code" hidden>
+          <p class="meta" data-i18n="ph.codeHint"></p>
+          <input id="codeIn" inputmode="numeric" maxlength="6" autocomplete="off" data-i18n-ph="ph.codePh">
+          <button id="codeBtn" class="btn primary wide" data-i18n="ph.connect"></button>
+          <p id="codeMsg" class="msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aplikacioni -->
+    <div class="card">
+      <div class="label" data-i18n="apps.title"></div>
+      <a id="playBtn" class="btn wide"></a>
+      <p class="meta" data-i18n="apps.note"></p>
+    </div>
+
+    <footer data-i18n="foot"></footer>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/scan.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>

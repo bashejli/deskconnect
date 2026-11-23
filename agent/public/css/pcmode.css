@@ -1,0 +1,28 @@
+#pcmode {
+  position: fixed; inset: 0; z-index: 100; overflow: auto; display: grid; place-items: center; padding: 20px;
+  background: radial-gradient(900px 420px at 50% -160px, var(--glow), transparent 70%), var(--bg);
+}
+
+.pcm-card {
+  width: min(420px, 100%); text-align: center; background: var(--card); border: 1px solid var(--line);
+  border-radius: 24px; padding: 28px 22px; box-shadow: var(--shadow);
+}
+.pcm-card .logo { width: 56px; height: 56px; border-radius: 18px; margin: 0 auto 10px; }
+.pcm-card .logo .ic { width: 28px; height: 28px; }
+.pcm-card h2 { margin: 6px 0 2px; font-size: 24px; letter-spacing: -0.3px; }
+
+#pcmQr {
+  display: block; width: 260px; max-width: 80%; margin: 16px auto 8px; padding: 10px;
+  background: #fff; border-radius: 16px; image-rendering: pixelated;
+}
+.pcm-codelabel { margin-top: 10px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.pcm-code {
+  font-size: 46px; font-weight: 800; letter-spacing: 0.12em; margin: 2px 0 10px;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pcm-card p { margin: 8px 0; }
+.pcm-ok { min-height: 1.4em; margin-top: 6px; font-weight: 700; color: var(--ok); }
+.pcm-link { display: inline-block; margin-top: 10px; color: var(--muted); font-size: 13px; }
+
+#pcmode.stale #pcmQr, #pcmode.stale .pcm-code { opacity: 0.3; filter: grayscale(1); }
+#pcmode.stale .pcm-ok { color: var(--danger); }

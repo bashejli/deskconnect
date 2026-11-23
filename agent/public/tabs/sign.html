@@ -1,0 +1,72 @@
+<div class="label" data-i18n="sign.step1"></div>
+<canvas id="sigCv"></canvas>
+<div class="row">
+  <button id="sgPen" class="on" data-i18n="sign.pen"></button>
+  <button id="sgEra" data-i18n="sign.eraser"></button>
+  <button id="sgUndo">Undo</button>
+  <button id="sgRedo">Redo</button>
+</div>
+<div class="row">
+  <button id="sgBlack" class="on" data-i18n="sign.black"></button>
+  <button id="sgBlue" data-i18n="sign.blue"></button>
+  <button id="sgClear" data-i18n="sign.clear"></button>
+</div>
+<div class="label" data-i18n="sign.thickness"></div>
+<input id="sgSize" type="range" min="1" max="8" value="3" style="width:100%">
+<div class="row">
+  <button id="sgSave" data-i18n="sign.savePng"></button>
+  <button id="sgSend" data-i18n="sign.sendPc"></button>
+</div>
+<div id="sgMsg" class="label"></div>
+
+<div class="label" data-i18n="sign.step2"></div>
+<div class="meta" data-i18n="sign.hint2"></div>
+<div class="row">
+  <button class="pdfDir on" data-pdfdir="received" data-i18n="sign.pdfRecv"></button>
+  <button class="pdfDir" data-pdfdir="shared" data-i18n="sign.pdfShared"></button>
+</div>
+<button id="pdfRefresh" data-i18n="sign.refreshList" style="width:100%"></button>
+<div id="pdfList"></div>
+
+<div class="label" data-i18n="sign.signature"></div>
+<select id="sigSel" style="width:100%"></select>
+
+<div class="label" data-i18n="sign.page"></div>
+<div class="row">
+  <button id="pgPrev">◀</button>
+  <input id="pgNum" type="number" min="1" value="1">
+  <button id="pgNext">▶</button>
+  <button id="pgLast" data-i18n="sign.last"></button>
+</div>
+<label class="label"><input id="pgAll" type="checkbox"> <span data-i18n="sign.allPages"></span></label>
+
+<div class="label" data-i18n="sign.size"></div>
+<input id="pvSize" type="range" min="8" max="60" value="25" style="width:100%">
+
+<div class="label" data-i18n="sign.zoom"></div>
+<div class="row">
+  <button class="zoomBtn on" data-zoom="1">1x</button>
+  <button class="zoomBtn" data-zoom="1.5">1.5x</button>
+  <button class="zoomBtn" data-zoom="2">2x</button>
+  <button class="zoomBtn" data-zoom="3">3x</button>
+</div>
+
+<div class="label" data-i18n="sign.nudge"></div>
+<div class="row">
+  <button data-nx="-1" data-ny="0">←</button>
+  <button data-nx="0" data-ny="-1">↑</button>
+  <button data-nx="0" data-ny="1">↓</button>
+  <button data-nx="1" data-ny="0">→</button>
+</div>
+<div class="meta" data-i18n="sign.nudgeHint"></div>
+
+<div id="pvWrap">
+  <div id="pv">
+    <canvas id="pvCv"></canvas>
+    <img id="pvSig" alt="">
+  </div>
+</div>
+
+<button id="pdfGo" data-i18n="sign.place" style="width:100%"></button>
+<div id="pdfMsg" class="label"></div>
+<div id="signTransfers"></div>

@@ -1,0 +1,28 @@
+<div class="label" data-i18n="files.t2p"></div>
+<div class="row">
+  <button data-pick="image/*,video/*" data-i18n="files.photoVideo"></button>
+  <button data-pick=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.rar,.7z" data-i18n="files.docs"></button>
+</div>
+<div class="row">
+  <button data-pick=".apk">APK</button>
+  <button data-pick="" data-i18n="files.any"></button>
+</div>
+<input id="fileIn" type="file" multiple style="display:none">
+<div id="drop" data-i18n="files.drop"></div>
+
+<div class="label" data-i18n="files.transfers"></div>
+<div id="transfers"></div>
+
+<div class="label" data-i18n="files.onPc"></div>
+<div class="row wrap">
+  <button class="dirBtn on" data-dir="shared" data-i18n="files.shared"></button>
+  <button class="dirBtn" data-dir="received" data-i18n="files.received"></button>
+  <button class="dirBtn" data-dir="signatures" data-i18n="files.signatures"></button>
+  <button class="dirBtn" data-dir="signed" data-i18n="files.signed"></button>
+</div>
+<div class="row">
+  <button id="fRefresh" data-i18n="files.refresh"></button>
+  <button id="fOpen" data-i18n="files.openFolder"></button>
+</div>
+<div class="meta" data-i18n="files.hint"></div>
+<div id="fileList"></div>

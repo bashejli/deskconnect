@@ -1,0 +1,62 @@
+<div class="label" data-i18n="set.connection"></div>
+<div class="item">
+  <div class="txt"><span data-i18n="set.status"></span>: <span id="cnStatus">-</span></div>
+  <div class="meta">
+    <span data-i18n="set.pc"></span>: <span id="cnPc">-</span> •
+    <span data-i18n="set.address"></span>: <span id="cnHost">-</span> •
+    <span data-i18n="set.ping"></span>: <span id="cnPing">-</span>
+  </div>
+  <div class="setrow">
+    <span data-i18n="set.autoReconnect"></span>
+    <button class="tgl" data-setting="autoReconnect"></button>
+  </div>
+  <div class="row">
+    <button id="cnDisc" data-i18n="set.disconnect"></button>
+    <button id="cnForget" data-i18n="set.forgetPc"></button>
+  </div>
+</div>
+
+<div class="label" data-i18n="set.savedPcs"></div>
+<div id="pcList"></div>
+
+<div class="label" data-i18n="set.pairedPhones"></div>
+<button id="devRefresh" data-i18n="set.refresh" style="width:100%"></button>
+<div id="devList"></div>
+
+<div class="label" data-i18n="set.language"></div>
+<div class="row">
+  <button class="langBtn" data-lang="auto" data-i18n="set.langAuto"></button>
+  <button class="langBtn" data-lang="sq">Shqip</button>
+  <button class="langBtn" data-lang="en">English</button>
+</div>
+
+<div class="label" data-i18n="set.look"></div>
+<div class="row">
+  <button class="themeBtn" data-theme="auto" data-i18n="set.themeAuto"></button>
+  <button class="themeBtn" data-theme="dark" data-i18n="set.themeDark"></button>
+  <button class="themeBtn" data-theme="light" data-i18n="set.themeLight"></button>
+</div>
+
+<div class="label" data-i18n="set.touchpad"></div>
+<div class="setrow"><span><span data-i18n="set.sens"></span> <b id="sensVal">1.6</b></span></div>
+<input id="sens" type="range" min="0.5" max="4" step="0.1" style="width:100%">
+<div class="meta" data-i18n="set.sensHint"></div>
+
+<div class="label" data-i18n="set.feedback"></div>
+<div class="setrow">
+  <span data-i18n="set.vibration"></span>
+  <button class="tgl" data-setting="vibration"></button>
+</div>
+<div class="meta" data-i18n="set.vibHint"></div>
+<div class="setrow">
+  <span data-i18n="set.sound"></span>
+  <button class="tgl" data-setting="sound"></button>
+</div>
+
+<div class="label" data-i18n="set.layout"></div>
+<div class="meta" data-i18n="set.layoutHint"></div>
+<div id="layoutBox"></div>
+<button id="layReset" data-i18n="set.layReset" style="width:100%"></button>
+
+<div class="label" data-i18n="set.other"></div>
+<button id="stReset" data-i18n="set.resetAll" style="width:100%"></button>
