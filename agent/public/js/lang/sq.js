@@ -21,7 +21,7 @@ DC.langs.sq = {
   'banner.connecting': 'Po lidhet...',
   'banner.reconnecting': 'Lidhja u humb, po rilidhet... (provë {n})',
   'banner.retry': 'Provo tani',
-  'banner.stop': 'Shkëputu',
+  'banner.stop': 'Çlidhu',
 
   'pair.reconnect': 'Rilidhu me PC-në e ruajtur',
   'pair.codePh': 'Kodi 6-shifror',
