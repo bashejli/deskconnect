@@ -43,6 +43,10 @@ window.SITE_LANGS = {
     'apps.soon': 'Google Play (së shpejti)',
     'apps.note': 'iPhone: përdore këtë faqe në Safari dhe shtoje në Home Screen. Aplikacioni për Android vjen së shpejti.',
 
+    'guide.title': 'Udhëzuesi',
+    'guide.sub': 'Si funksionon, siguria, privatësia dhe zgjidhja e problemeve.',
+    'guide.link': 'Hap udhëzuesin',
+
     'foot': 'Komandat nuk kalojnë nga interneti: telefoni lidhet direkt me PC-në në Wi-Fi.',
   },
 
@@ -89,6 +93,10 @@ window.SITE_LANGS = {
     'apps.android': 'Google Play',
     'apps.soon': 'Google Play (coming soon)',
     'apps.note': 'iPhone: use this page in Safari and add it to your Home Screen. The Android app is coming soon.',
+
+    'guide.title': 'Guide',
+    'guide.sub': 'How it works, security, privacy and troubleshooting.',
+    'guide.link': 'Open the guide',
 
     'foot': 'Commands never go through the internet: the phone connects directly to the PC over Wi-Fi.',
   },

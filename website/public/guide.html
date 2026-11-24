@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c11">
+  <title>DeskConnect</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/guide.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  </svg>
+
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/">
+        <span class="logo"><svg class="ic"><use href="#i-monitor"/></svg></span>
+        <span>DeskConnect</span>
+      </a>
+      <div class="langs">
+        <button data-lang="sq">SQ</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <article class="card doc" id="doc"></article>
+
+    <div class="guidebar">
+      <a id="back" class="btn" href="/"></a>
+      <a id="dl" class="btn primary" hidden></a>
+      <a id="rel" class="btn" target="_blank" rel="noopener noreferrer" hidden></a>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/guide.js"></script>
+</body>
+</html>

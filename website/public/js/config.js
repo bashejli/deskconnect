@@ -1,10 +1,21 @@
-window.SITE = {
-  // faqja e Agent-it në PC (porta e parazgjedhur)
-  AGENT_LOCAL_URL: 'http://localhost:4455/',
+(() => {
+  // Ndrysho këtu emrin tënd të përdoruesit në GitHub (username)
+  const GH_USER = 'bashejli';
+  // Repo-ja publike ku ngarkon installer-in në Releases
+  const RELEASES_REPO = 'deskconnect-releases';
 
-  // lidhja e shkarkimit të Agent-it (.exe), kur të jetë gati (hapi tjetër)
-  DOWNLOAD_URL: '',
+  const ready = GH_USER && GH_USER !== 'PERDORUESI';
+  const base = 'https://github.com/' + GH_USER + '/' + RELEASES_REPO;
 
-  // lidhja e aplikacionit në Google Play, kur të jetë gati
-  PLAY_STORE_URL: '',
-};
+  window.SITE = {
+    // faqja e Agent-it në PC (porta e parazgjedhur)
+    AGENT_LOCAL_URL: 'http://localhost:4455/',
+
+    // shkarkimi i installer-it dhe faqja e versioneve
+    DOWNLOAD_URL: ready ? base + '/releases/latest/download/DeskConnect-Setup.exe' : '',
+    RELEASES_URL: ready ? base + '/releases/latest' : '',
+
+    // lidhja e aplikacionit në Google Play, kur të jetë gati
+    PLAY_STORE_URL: '',
+  };
+})();

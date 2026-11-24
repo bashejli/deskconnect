@@ -88,7 +88,9 @@ export function startCloud(opts) {
   cfg = loadConfig();
 
   const raw = (process.env.DESKCONNECT_CLOUD_URL || cfg.cloudUrl || '').trim();
-  if (!raw) {
+
+  // bosh ose "off" = çiftimi online i çaktivizuar
+  if (!raw || raw.toLowerCase() === 'off') {
     status = 'off';
     return;
   }
