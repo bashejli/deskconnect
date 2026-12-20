@@ -1,6 +1,6 @@
 (() => {
   // Ndrysho këtu emrin tënd të përdoruesit në GitHub (username)
-  const GH_USER = 'PERDORUESI';
+  const GH_USER = 'bashejli';
   // Repo-ja publike ku ngarkon installer-in në Releases
   const RELEASES_REPO = 'deskconnect-releases';
 
