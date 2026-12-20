@@ -1,0 +1,11 @@
+#tab-apps .ap-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+#tab-apps .ap-btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 14px 12px; text-align: left;
+  background: var(--card); border-radius: 16px; box-shadow: var(--shadow), var(--hi);
+}
+#tab-apps .ap-btn span:first-child {
+  flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center;
+  font-size: 22px; border-radius: 12px; background: var(--accent-soft);
+}
+#tab-apps .ap-btn span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tab-apps input { width: 100%; margin: 6px 0; }

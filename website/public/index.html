@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0a0c11">
+  <meta name="theme-color" content="#07090f">
   <meta name="description" content="Control your Windows PC from your phone over Wi-Fi.">
   <title>DeskConnect</title>
   <link rel="stylesheet" href="/css/site.css">
@@ -103,10 +103,30 @@
       </div>
     </section>
 
-    <!-- Aplikacioni -->
+    <!-- Veçoritë -->
+    <div class="card">
+      <div class="label" data-i18n="feat.title"></div>
+      <div class="feats">
+        <div class="feat"><b data-i18n="feat.control.t"></b><span data-i18n="feat.control.d"></span></div>
+        <div class="feat"><b data-i18n="feat.media.t"></b><span data-i18n="feat.media.d"></span></div>
+        <div class="feat"><b data-i18n="feat.clip.t"></b><span data-i18n="feat.clip.d"></span></div>
+        <div class="feat"><b data-i18n="feat.files.t"></b><span data-i18n="feat.files.d"></span></div>
+        <div class="feat"><b data-i18n="feat.sign.t"></b><span data-i18n="feat.sign.d"></span></div>
+        <div class="feat"><b data-i18n="feat.quick.t"></b><span data-i18n="feat.quick.d"></span></div>
+        <div class="feat"><b data-i18n="feat.apps.t"></b><span data-i18n="feat.apps.d"></span></div>
+        <div class="feat"><b data-i18n="feat.power.t"></b><span data-i18n="feat.power.d"></span></div>
+        <div class="feat"><b data-i18n="feat.info.t"></b><span data-i18n="feat.info.d"></span></div>
+        <div class="feat"><b data-i18n="feat.custom.t"></b><span data-i18n="feat.custom.d"></span></div>
+      </div>
+    </div>
+
+    <!-- Aplikacionet -->
     <div class="card">
       <div class="label" data-i18n="apps.title"></div>
-      <a id="playBtn" class="btn wide"></a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a id="playBtn" class="btn" style="flex:1 1 180px"></a>
+        <a id="appBtn" class="btn" style="flex:1 1 180px"></a>
+      </div>
       <p class="meta" data-i18n="apps.note"></p>
     </div>
 

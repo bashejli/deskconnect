@@ -22,7 +22,7 @@
     paint(id);
   };
 
-  // ---------- Siguria: lejohen vetëm adresa private ----------
+  // ---------- Siguria: lejohen vetëm adresat private ----------
   const PRIVATE_IP = /^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})$/;
 
   function safeTarget(text) {
@@ -85,6 +85,7 @@
   function renderLinks() {
     setLink($('dlBtn'), SITE.DOWNLOAD_URL, 'pc.download', 'pc.soon');
     setLink($('playBtn'), SITE.PLAY_STORE_URL, 'apps.android', 'apps.soon');
+    setLink($('appBtn'), SITE.APP_STORE_URL, 'apps.ios', 'apps.iosSoon');
     $('openAgent').href = SITE.AGENT_LOCAL_URL || 'http://localhost:4455/';
   }
 

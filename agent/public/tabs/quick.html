@@ -1,0 +1,29 @@
+<div class="card">
+  <div class="label" data-i18n="quick.voice"></div>
+  <textarea id="qkText" rows="4" data-i18n-ph="quick.textPh"></textarea>
+  <div class="qk-row">
+    <button id="qkMic"></button>
+    <button id="qkClear" data-i18n="quick.clear"></button>
+  </div>
+  <label class="qk-check"><input type="checkbox" id="qkEnter"> <span data-i18n="quick.enter"></span></label>
+  <button id="qkType" class="primary" data-i18n="quick.typePc"></button>
+  <div class="label" data-i18n="quick.voiceHint"></div>
+</div>
+
+<div class="card">
+  <div class="label" data-i18n="quick.link"></div>
+  <input id="qkLink" type="url" data-i18n-ph="quick.linkPh" autocomplete="off" autocapitalize="off">
+  <button id="qkOpen" class="primary" data-i18n="quick.openPc"></button>
+</div>
+
+<div class="card">
+  <div class="label" data-i18n="quick.shot"></div>
+  <button id="qkShot" class="primary" data-i18n="quick.take"></button>
+  <div id="qkShotBox" style="display:none">
+    <img id="qkImg" alt="">
+    <button id="qkSave" data-i18n="quick.save"></button>
+  </div>
+  <div class="label" data-i18n="quick.shotHint"></div>
+</div>
+
+<div id="qkMsg" class="label"></div>

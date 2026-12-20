@@ -1,6 +1,6 @@
 (() => {
   // Ndrysho këtu emrin tënd të përdoruesit në GitHub (username)
-  const GH_USER = 'bashejli';
+  const GH_USER = 'PERDORUESI';
   // Repo-ja publike ku ngarkon installer-in në Releases
   const RELEASES_REPO = 'deskconnect-releases';
 
@@ -15,7 +15,8 @@
     DOWNLOAD_URL: ready ? base + '/releases/latest/download/DeskConnect-Setup.exe' : '',
     RELEASES_URL: ready ? base + '/releases/latest' : '',
 
-    // lidhja e aplikacionit në Google Play, kur të jetë gati
+    // linqet e aplikacioneve: kur janë bosh, butoni del "së shpejti"
     PLAY_STORE_URL: '',
+    APP_STORE_URL: '',
   };
 })();

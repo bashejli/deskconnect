@@ -7,6 +7,7 @@ let lastPong = 0;
 let wantConnected = false; // true = duam të jemi të lidhur (rilidhet vetë nëse humbet)
 let appShown = false;
 let pairState = null; // [çelësi, vars] i mesazhit nën kodin
+let prefsBox = null; // karta "Skedat e dukshme" te Cilësimet
 
 function renderPair() {
   $('pairMsg').textContent = pairState ? t(pairState[0], pairState[1]) : '';
@@ -15,6 +16,65 @@ function renderPair() {
 function pairMsg(key, vars) {
   pairState = key ? [key, vars] : null;
   renderPair();
+}
+
+// ---------- Skedat e dukshme ----------
+const hiddenTabs = () => {
+  const h = DC.settings.get('hiddenTabs');
+  return Array.isArray(h) ? h : [];
+};
+const isHidden = (name) => name !== 'settings' && hiddenTabs().includes(name); // Cilësimet nuk fshihen kurrë
+const firstVisibleTab = () => DC.order.find((n) => !isHidden(n)) || 'settings';
+
+function applyTabVisibility() {
+  document.querySelectorAll('#tabs .tab').forEach((b) => {
+    b.style.display = isHidden(b.dataset.tab) ? 'none' : '';
+  });
+  if (appShown && currentTab && isHidden(currentTab)) setTab(firstVisibleTab());
+}
+
+function renderTabPrefs() {
+  if (!prefsBox) return;
+  prefsBox.innerHTML = '';
+
+  const title = document.createElement('div');
+  title.className = 'label';
+  title.textContent = t('set.tabsTitle');
+  prefsBox.appendChild(title);
+
+  DC.order
+    .filter((n) => n !== 'settings')
+    .forEach((name) => {
+      const row = document.createElement('label');
+      row.style.cssText = 'display:flex;align-items:center;gap:10px;margin:8px 0';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !isHidden(name);
+      cb.onchange = () => {
+        const list = hiddenTabs().filter((n) => n !== name);
+        if (!cb.checked) list.push(name);
+        DC.settings.set('hiddenTabs', list);
+      };
+      const span = document.createElement('span');
+      span.textContent = t('tab.' + name);
+      row.appendChild(cb);
+      row.appendChild(span);
+      prefsBox.appendChild(row);
+    });
+
+  const hint = document.createElement('div');
+  hint.className = 'label';
+  hint.textContent = t('set.tabsHint');
+  prefsBox.appendChild(hint);
+}
+
+function buildTabPrefs() {
+  const panel = $('tab-settings');
+  if (!panel) return;
+  prefsBox = document.createElement('div');
+  prefsBox.className = 'card';
+  panel.appendChild(prefsBox);
+  renderTabPrefs();
 }
 
 // ---------- Statusi ----------
@@ -170,7 +230,7 @@ function onAuthed(m) {
   showScreen();
   startPing();
 
-  if (!wasShown) setTab(DC.order[0]);
+  if (!wasShown) setTab(firstVisibleTab());
   else DC.modules[currentTab]?.onShow?.(); // rilidhje: rifresko tab-in aktual
   DC.order.forEach((n) => DC.modules[n].onConnected?.());
 }
@@ -272,6 +332,14 @@ async function boot() {
     }
   }
 
+  // zgjedhja e skedave te Cilësimet
+  buildTabPrefs();
+  applyTabVisibility();
+  DC.settings.onChange((k) => {
+    if (k === null) renderTabPrefs(); // "Rivendos të gjitha cilësimet"
+    applyTabVisibility();
+  });
+
   // reagim (dridhje/tingull) për çdo buton
   document.addEventListener('click', (e) => {
     if (e.target.closest && e.target.closest('button')) feedback();
@@ -320,6 +388,7 @@ async function boot() {
   DC.langListeners.push(() => {
     renderStatus();
     renderPair();
+    renderTabPrefs();
   });
 
   showScreen();

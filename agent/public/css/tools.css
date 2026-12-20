@@ -1,0 +1,9 @@
+#tab-tools .tl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0; }
+#tab-tools .tl-grid > button { width: 100%; padding: 22px 0; font-size: 16px; border-radius: 16px; }
+#tab-tools .tl-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+#tab-tools .tl-danger { border-color: #e5484d; color: #e5484d; background: rgba(229, 72, 77, 0.08); }
+#tab-tools .tl-cd {
+  align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 14px;
+  border: 2px solid #e5484d; border-radius: 16px; font-weight: 700; background: rgba(229, 72, 77, 0.1);
+}
+#tab-tools button:disabled { opacity: 0.4; }

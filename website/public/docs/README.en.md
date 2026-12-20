@@ -1,6 +1,6 @@
 # DeskConnect
 
-Control your Windows PC from your phone over Wi-Fi: touchpad, media, clipboard, files and signatures, with no cables.
+Control your Windows PC from your phone over Wi-Fi: touchpad, media, clipboard, files, signatures, voice typing and more, with no cables.
 
 [Shqip](README.sq.md) · English
 
@@ -11,8 +11,11 @@ Control your Windows PC from your phone over Wi-Fi: touchpad, media, clipboard, 
 - **Clipboard**: copy on one device, paste on the other, with a history.
 - **Files**: send photos, videos, documents and APKs between the phone and the PC, with a progress bar.
 - **Signature**: draw your signature with your finger and place it on a PDF.
+- **Quick**: type on the PC by voice or keyboard, open a link on the PC, and take a screenshot of the PC that is shown only on your phone.
+- **Apps**: open your programs, folders, files and websites on the PC from a list you control.
+- **Power**: lock, sleep, restart or shut down the PC. These buttons are off by default.
 - **PC info**: CPU, RAM, battery and Wi-Fi at a glance.
-- **Settings**: dark/light theme, touchpad sensitivity, vibration, sounds, button layout, Albanian/English.
+- **Settings**: dark/light theme, touchpad sensitivity, vibration, sounds, button layout, which tabs to show, Albanian/English.
 
 ## Quick start
 
@@ -40,9 +43,17 @@ Get-FileHash .\DeskConnect-Setup.exe -Algorithm SHA256
 
 On first run, Windows Firewall may ask about `node.exe`. Allow **Private networks**. If the phone cannot connect, right-click the tray icon and choose "Fix connection (Firewall)".
 
+## Using the extra tabs
+
+- **Quick**: click the field you want to type in on the PC, then dictate or type on the phone and press "Type it on the PC". Voice dictation depends on the phone's browser. If it does not work, use the microphone key on your phone keyboard. Typing uses the PC clipboard for a moment and then restores what was there.
+- **Apps**: the list comes from `apps.json` in `%USERPROFILE%\.deskconnect`. Use "Edit the list on the PC" to open it in Notepad, save it, then press Refresh. The phone only sends the item's ID, so it can open only what is in that list.
+- **Power**: turn on "Enable the power buttons" first. Restart and shut down start after 15 seconds and can be cancelled from the phone. Sleep may hibernate on some PCs.
+- **Visible tabs**: in Settings, choose which tabs to show. Settings always stays.
+
 ## Privacy and security
 
 - Commands, files and clipboard go directly from the phone to the PC over your Wi-Fi. They never pass through the internet or through our server.
+- Screenshots are sent only to the phone that asked for them, and are not saved on the PC.
 - The website and Supabase are only used to find your PC ("online pairing"). Every 30 seconds the Agent sends the PC's local IP address, port, PC name and a hash of the pairing code. The server also stores a hash of your network's public IP address, so it can show PCs that are on the same Wi-Fi as your phone. Stale entries are cleaned up regularly.
 - You can turn online pairing off from the tray icon. The QR code and the local address keep working.
 - The pairing code changes after every successful pairing, and after 8 wrong attempts pairing is locked for 1 minute.
@@ -52,7 +63,7 @@ On first run, Windows Firewall may ask about `node.exe`. Allow **Private network
 
 ## Where things are stored
 
-- Settings and paired phones: `%USERPROFILE%\.deskconnect`
+- Settings, paired phones and the Apps list (`apps.json`): `%USERPROFILE%\.deskconnect`
 - Files: `%USERPROFILE%\DeskConnect` (Shared, Received, Signatures, Signed)
 - Log: `%USERPROFILE%\.deskconnect\agent.log`
 
@@ -63,6 +74,8 @@ On first run, Windows Firewall may ask about `node.exe`. Allow **Private network
 - **The pairing page does not open**: right-click the tray icon and choose "Restart the Agent", then open the log. Another program may be using port 4455.
 - **It does not start on a fresh PC**: install the Microsoft Visual C++ Redistributable (x64).
 - **The website cannot find the PC but the QR code works**: online pairing may be off or blocked. Use the QR code or open the PC address directly.
+- **An app in Apps does not open**: check its path in `apps.json`. A wrong path or a missing program makes it fail.
+- **A tab is missing**: it may be hidden. Turn it back on in Settings → Visible tabs.
 
 ## Uninstall
 
